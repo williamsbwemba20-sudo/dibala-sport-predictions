@@ -426,7 +426,7 @@ async function chargerMatchs() {
 
     div.innerHTML = data.map(m => `
       <p>
-        ${m.home_team} vs ${m.away_team}
+        ${m.home_player_or_team} vs ${m.away_player_or_team}
         - ${m.competition}
       </p>
     `).join("");

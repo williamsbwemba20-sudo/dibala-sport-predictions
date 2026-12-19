@@ -407,6 +407,11 @@ const supabaseClient = window.supabase.createClient(
 async function chargerMatchs() {
   const div = document.getElementById("matches-list");
 
+async function chargerMatchs() {
+  const div = document.getElementById("matches-list");
+
+  div.innerHTML = "Chargement des matchs...";
+
   try {
     const { data, error } = await supabaseClient
       .from("matches")
@@ -414,29 +419,120 @@ async function chargerMatchs() {
       .order("match_date", { ascending: true })
       .limit(20);
 
-    if (error) {
-      div.innerHTML = "Erreur : " + error.message;
-      return;
-    }
+    if (error) throw error;
 
     if (!data || data.length === 0) {
-      div.innerHTML = "Aucun match disponible pour le moment.";
+      div.innerHTML = "Aucun match disponible.";
       return;
     }
 
-    div.innerHTML = data.map(m => `
-      <p>
-        ${m.home_player_or_team} vs ${m.away_player_or_team}
-        - ${m.competition}
-      </p>
-    `).join("");
+    div.innerHTML = data.map(m => {
+      const date = new Date(m.match_date);
+
+      const dateFormatee = date.toLocaleString("fr-FR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      return `
+        <div class="match-card">
+          <div class="match-top">
+            <span>${m.competition}</span>
+            <span>${m.sport}</span>
+          </div>
+
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-logo">
+                ${m.home_player_or_team.substring(0, 3).toUpperCase()}
+              </div>
+              <strong>${m.home_player_or_team}</strong>
+            </div>
+
+            <span class="vs">VS</span>
+
+            <div class="team">
+              <div class="team-logo">
+                ${m.away_player_or_team.substring(0, 3).toUpperCase()}
+              </div>
+              <strong>${m.away_player_or_team}</strong>
+            </div>
+          </div>
+
+          <div class="match-bottom">
+            <span>📅 ${dateFormatee}</span>
+            <span class="match-status">${m.status || "À venir"}</span>
+          </div>
+        </div>
+    ';
+    }).join("");
 
   } catch (e) {
-    div.innerHTML = "Erreur JS : " + e.message;
+    div.innerHTML = "Erreur : " + e.message;
   }
 }
+.match-card {
+  background: #172033;
+  color: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 14px;
+  border: 1px solid #29364d;
+}
 
-chargerMatchs();
+.match-top, .match-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #aebbd0;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  gap: 8px;
+  padding: 22px 0;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.team strong {
+  overflow-wrap: anywhere;
+}
+
+.team-logo {
+  background: #263955;
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.vs {
+  font-weight: bold;
+  color: #f5b942;
+}
+
+.match-status {
+  color: #42d392;
+  font-weight: bold;
+}
 </script>
 </body>
 

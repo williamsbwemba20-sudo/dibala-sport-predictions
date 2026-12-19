@@ -375,7 +375,9 @@ footer strong {
       les rencontres sportives.
 
     </p>
-
+<section id="matches-section">
+  <h2>Matchs à venir</h2>
+  <div id="matches-list">Chargement des matchs...</div>
   </section>
 
 </main>
@@ -392,6 +394,26 @@ footer strong {
 
 </footer>
   <script src="supabase.js"></script>
+  <script>
+async function chargerMatchs() {
+  const { data } = await supabaseClient
+    .from('matches')
+    .select('*')
+    .eq('status', 'scheduled')
+    .order('match_date')
+    .limit(20);
+
+  const div = document.getElementById('matches-list');
+  if (!data || data.length === 0) {
+    div.innerHTML = "Aucun match pour le moment";
+    return;
+  }
+  div.innerHTML = data.map(m => 
+    `<p>${m.home_team} vs ${m.away_team} - ${m.competition} - ${m.match_date}</p>`
+  ).join('');
+}
+chargerMatchs();
+</script>
 </body>
 
 </html>

@@ -1,539 +1,204 @@
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Dibala Sport Predictions : analyses, statistiques et pronostics Football, Basketball et Tennis.">
-
-<title>DIBALA SPORT PREDICTIONS</title>
-
-<style>
-
-* {
-
-  margin: 0;
-
-  padding: 0;
-
-  box-sizing: border-box;
-
-}
-
-body {
-
-  font-family: Arial, sans-serif;
-
-  background: #08111f;
-
-  color: #ffffff;
-
-}
-
-header {
-
-  background: #101d30;
-
-  padding: 22px 15px;
-
-  text-align: center;
-
-  border-bottom: 2px solid #16c784;
-
-}
-
-.logo {
-
-  color: #16c784;
-
-  font-size: 25px;
-
-  font-weight: bold;
-
-}
-
-header p {
-
-  color: #b8c5d6;
-
-  margin-top: 7px;
-
-}
-
-nav {
-
-  display: flex;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 12px;
-
-  margin-top: 20px;
-
-}
-
-nav a {
-
-  color: white;
-
-  text-decoration: none;
-
-  padding: 10px 14px;
-
-  border-radius: 7px;
-
-  background: #1d2c42;
-
-}
-
-nav a:hover {
-
-  background: #16c784;
-
-  color: #08111f;
-
-}
-
-.hero {
-
-  text-align: center;
-
-  padding: 65px 20px;
-
-  background: linear-gradient(135deg,#142941,#08111f);
-
-}
-
-.hero h1 {
-
-  font-size: 34px;
-
-  margin-bottom: 15px;
-
-}
-
-.hero span {
-
-  color: #16c784;
-
-}
-
-.hero p {
-
-  color: #c3cede;
-
-  line-height: 1.7;
-
-}
-
-.container {
-
-  max-width: 1100px;
-
-  margin: auto;
-
-  padding: 30px 18px;
-
-}
-
-.section-title {
-
-  color: #16c784;
-
-  margin: 25px 0 18px;
-
-}
-
-.sports {
-
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-
-  gap: 20px;
-
-}
-
-.card {
-
-  background: #14243a;
-
-  padding: 25px;
-
-  border-radius: 12px;
-
-  border: 1px solid #263c56;
-
-}
-
-.card h3 {
-
-  margin-bottom: 12px;
-
-  font-size: 21px;
-
-}
-
-.card p {
-
-  color: #bdc9d9;
-
-  line-height: 1.6;
-
-  margin-bottom: 15px;
-
-}
-
-.card a {
-
-  display: inline-block;
-
-  background: #16c784;
-
-  color: #08111f;
-
-  padding: 10px 16px;
-
-  text-decoration: none;
-
-  border-radius: 6px;
-
-  font-weight: bold;
-
-}
-
-.info {
-
-  background: #14243a;
-
-  margin-top: 35px;
-
-  padding: 25px;
-
-  border-radius: 12px;
-
-  line-height: 1.8;
-
-}
-
-footer {
-
-  background: #101d30;
-
-  text-align: center;
-
-  padding: 28px 15px;
-
-  color: #aebbd0;
-
-  margin-top: 35px;
-
-}
-
-footer strong {
-
-  color: #16c784;
-
-}
-
-@media(max-width:600px) {
-
-  .hero h1 {
-
-    font-size: 27px;
-
-  }
-
-  .logo {
-
-    font-size: 21px;
-
-  }
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>DIBALA SPORT PREDICTIONS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #07111f;
+      color: #f5f7fb;
+      line-height: 1.6;
+    }
+    header {
+      background: #0d1b2e;
+      padding: 22px 16px;
+      text-align: center;
+      border-bottom: 2px solid #16c784;
+    }
+    header h1 { color: #16c784; font-size: 24px; }
+    header p { color: #aebdce; font-size: 13px; }
+    nav {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      padding: 13px;
+      background: #102139;
+      flex-wrap: wrap;
+    }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+    .container { width: 92%; max-width: 1100px; margin: 25px auto; }
+    .hero {
+      background: linear-gradient(130deg, #123b35, #102139);
+      padding: 28px 20px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+    .hero h2 { font-size: 25px; margin-bottom: 8px; }
+    .hero p { color: #c5d3df; }
+    .section-title {
+      font-size: 21px;
+      margin: 25px 0 15px;
+      border-left: 4px solid #16c784;
+      padding-left: 12px;
+    }
+    .sports {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+    }
+    .sport-card {
+      background: #12243a;
+      padding: 15px 10px;
+      border: 1px solid #263b52;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+    .sport-card span { display: block; font-size: 25px; }
+    .matches { display: grid; gap: 14px; }
+    .match {
+      background: #12243a;
+      border: 1px solid #263b52;
+      padding: 17px;
+      border-radius: 12px;
+    }
+    .competition { color: #16c784; font-size: 12px; font-weight: bold; }
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      font-weight: bold;
+    }
+    .vs { color: #16c784; }
+    .match-date { color: #aebdce; font-size: 12px; }
+    .empty { color: #aebdce; padding: 20px; text-align: center; }
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 40px;
+      background: #0d1b2e;
+      color: #aebdce;
+      font-size: 13px;
+    }
+    @media(max-width: 480px) {
+      header h1 { font-size: 20px; }
+      .hero h2 { font-size: 21px; }
+      .teams { font-size: 13px; }
+    }
+  </style>
 </head>
-
 <body>
 
 <header>
-
-  <div class="logo">DIBALA SPORT PREDICTIONS</div>
-
-  <p>La passion du sport, l'intelligence des analyses.</p>
-
-  <nav>
-
-    <a href="#accueil">Accueil</a>
-
-    <a href="#football">Football ⚽</a>
-
-    <a href="#basketball">Basketball 🏀</a>
-
-    <a href="#tennis">Tennis 🎾</a>
-
-  </nav>
-
+  <h1>DIBALA SPORT PREDICTIONS</h1>
+  <p>Analyse • Statistiques • Pronostics sportifs</p>
 </header>
 
-<section class="hero" id="accueil">
-
-  <h1>Bienvenue sur <span>DIBALA SPORT</span></h1>
-
-  <p>
-
-    Découvrez nos analyses sportives, statistiques,
-
-    performances et pronostics.
-
-  </p>
-
-  <p>Football ⚽ | Basketball 🏀 | Tennis 🎾</p>
-
-</section>
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#disciplines">Disciplines</a>
+  <a href="#rencontres">Rencontres</a>
+</nav>
 
 <main class="container">
 
-  <h2 class="section-title">NOS DISCIPLINES SPORTIVES</h2>
+  <section class="hero" id="accueil">
+    <h2>Bienvenue sur DIBALA SPORT PREDICTIONS</h2>
+    <p>Découvrez les rencontres sportives, consultez les statistiques et profitez d'analyses pour mieux comprendre les matchs.</p>
+  </section>
 
-  <div class="sports">
+  <section id="disciplines">
+    <h2 class="section-title">NOS 20 DISCIPLINES SPORTIVES</h2>
+    <div class="sports" id="sports"></div>
+  </section>
 
-    <section class="card" id="football">
-
-      <h3>⚽ FOOTBALL</h3>
-
-      <p>
-
-        Analyse des rencontres, forme des équipes,
-
-        confrontations directes et statistiques.
-
-      </p>
-
-      <a href="#football">Découvrir</a>
-
-    </section>
-
-    <section class="card" id="basketball">
-
-      <h3>🏀 BASKETBALL</h3>
-
-      <p>
-
-        Analyse NBA et autres championnats,
-
-        performances des équipes et statistiques.
-
-      </p>
-
-      <a href="#basketball">Découvrir</a>
-
-    </section>
-
-    <section class="card" id="tennis">
-
-      <h3>🎾 TENNIS</h3>
-
-      <p>
-
-        Analyses ATP et WTA, classement des joueurs,
-
-        confrontations et performances.
-
-      </p>
-
-      <a href="#tennis">Découvrir</a>
-
-    </section>
-
-  </div>
-
-  <section class="info">
-
-    <h2 class="section-title">NOTRE OBJECTIF</h2>
-
-    <p>
-
-      DIBALA SPORT PREDICTIONS est une plateforme
-
-      dédiée à l'analyse sportive.
-
-      Notre objectif est de fournir des informations,
-
-      des statistiques et des estimations argumentées
-
-      pour aider les passionnés à mieux comprendre
-
-      les rencontres sportives.
-
-    </p>
-<section id="matches-section">
-  <h2>Matchs à venir</h2>
-  <div id="matches-list">Chargement des matchs...</div>
+  <section id="rencontres">
+    <h2 class="section-title">LES RENCONTRES SPORTIVES</h2>
+    <div class="matches" id="matches">
+      <p class="empty">Chargement des rencontres...</p>
+    </div>
   </section>
 
 </main>
 
 <footer>
-
   <p><strong>DIBALA SPORT PREDICTIONS</strong></p>
-
-  <p>Football | Basketball | Tennis</p>
-
+  <p>Football | Basketball | Tennis et 17 autres disciplines</p>
   <p>© 2026 - Tous droits réservés.</p>
-
-  <p>Les pronostics sont des estimations et ne garantissent aucun résultat.</p>
-
 </footer>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+
 <script>
-const SUPABASE_URL = "https://fvyzczlrvlyvchytvgqd.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_qVBZC_cwXvcysdA-2ppP1A_w4NxgRiW";
+const disciplines = [
+  ["⚽","Football"],["🏀","Basketball"],["🎾","Tennis"],
+  ["🏐","Volleyball"],["🤾","Handball"],["🏉","Rugby"],
+  ["⚾","Baseball"],["🏏","Cricket"],["🥊","Boxe"],
+  ["🥋","MMA"],["🏒","Hockey sur glace"],
+  ["🏑","Hockey sur gazon"],["🚴","Cyclisme"],
+  ["🏃","Athlétisme"],["⛳","Golf"],["🏸","Badminton"],
+  ["🏓","Tennis de table"],["🏊","Natation"],
+  ["🏎️","Formule 1"],["🎮","Esport"]
+];
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+document.getElementById("sports").innerHTML =
+  disciplines.map(s => `
+    <div class="sport-card">
+      <span>${s[0]}</span>${s[1]}
+    </div>
+  `).join("");
 
-async function chargerMatchs() {
-  const div = document.getElementById("matches-list");
-
-async function chargerMatchs() {
-  const div = document.getElementById("matches-list");
-
-  div.innerHTML = "Chargement des matchs...";
+async function chargerRencontres() {
+  const zone = document.getElementById("matches");
 
   try {
     const { data, error } = await supabaseClient
       .from("matches")
       .select("*")
       .order("match_date", { ascending: true })
-      .limit(20);
+      .limit(30);
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      div.innerHTML = "Aucun match disponible.";
+      zone.innerHTML = '<p class="empty">Aucune rencontre disponible pour le moment.</p>';
       return;
     }
 
-    div.innerHTML = data.map(m => {
-      const date = new Date(m.match_date);
-
-      const dateFormatee = date.toLocaleString("fr-FR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+    zone.innerHTML = data.map(match => {
+      const date = match.match_date
+        ? new Date(match.match_date).toLocaleString("fr-FR")
+        : "Date à confirmer";
 
       return `
-        <div class="match-card">
-          <div class="match-top">
-            <span>${m.competition}</span>
-            <span>${m.sport}</span>
-          </div>
-
-          <div class="match-teams">
-            <div class="team">
-              <div class="team-logo">
-                ${m.home_player_or_team.substring(0, 3).toUpperCase()}
-              </div>
-              <strong>${m.home_player_or_team}</strong>
-            </div>
-
+        <article class="match">
+          <div class="competition">${match.competition || match.sport}</div>
+          <div class="teams">
+            <span>${match.home_player_or_team}</span>
             <span class="vs">VS</span>
-
-            <div class="team">
-              <div class="team-logo">
-                ${m.away_player_or_team.substring(0, 3).toUpperCase()}
-              </div>
-              <strong>${m.away_player_or_team}</strong>
-            </div>
+            <span>${match.away_player_or_team}</span>
           </div>
-
-          <div class="match-bottom">
-            <span>📅 ${dateFormatee}</span>
-            <span class="match-status">${m.status || "À venir"}</span>
-          </div>
-        </div>
-    ';
+          <div class="match-date">${date}</div>
+        </article>
+      `;
     }).join("");
 
-  } catch (e) {
-    div.innerHTML = "Erreur : " + e.message;
+  } catch (error) {
+    console.error(error);
+    zone.innerHTML = '<p class="empty">Impossible de charger les rencontres. Vérifiez la connexion.</p>';
   }
 }
-.match-card {
-  background: #172033;
-  color: white;
-  padding: 18px;
-  margin: 15px 0;
-  border-radius: 14px;
-  border: 1px solid #29364d;
-}
 
-.match-top, .match-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  color: #aebbd0;
-}
-
-.match-teams {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  text-align: center;
-  gap: 8px;
-  padding: 22px 0;
-}
-
-.team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  min-width: 0;
-}
-
-.team strong {
-  overflow-wrap: anywhere;
-}
-
-.team-logo {
-  background: #263955;
-  color: #ffffff;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.vs {
-  font-weight: bold;
-  color: #f5b942;
-}
-
-.match-status {
-  color: #42d392;
-  font-weight: bold;
-}
+chargerRencontres();
 </script>
-</body>
 
+</body>
 </html>

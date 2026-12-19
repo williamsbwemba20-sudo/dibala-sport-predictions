@@ -3,221 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
 <title>DIBALA SPORT PREDICTIONS</title>
 
 <style>
 :root {
-  --bg:#07111f;
-  --panel:#102239;
-  --green:#16e39a;
-  --white:#f5f8ff;
-  --muted:#9aadc2;
+  --bg: #07111f;
+  --panel: #101e30;
+  --green: #16e39a;
+  --blue: #173657;
+  --white: #f4f8ff;
+  --muted: #9aabc0;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+
+* { box-sizing: border-box; }
+
 body {
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--white);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
 }
+
 header {
-  padding:22px 15px;
-  text-align:center;
-  background:linear-gradient(120deg,#102c40,#07111f);
-  border-bottom:1px solid var(--green);
+  padding: 25px 16px;
+  text-align: center;
+  background: linear-gradient(135deg,#102c49,#07111f);
+  border-bottom: 1px solid #1d405d;
 }
+
 .logo {
-  color:var(--green);
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
+  color: var(--green);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
-header p {color:var(--muted);font-size:13px;margin-top:5px}
-nav {
-  display:flex;
-  justify-content:center;
-  gap:22px;
-  flex-wrap:wrap;
-  padding:15px;
-  background:#0c1b2d;
-  position:sticky;
-  top:0;
-  z-index:10;
+
+header p {
+  color: var(--muted);
+  font-size: 13px;
 }
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
-nav a:hover {color:var(--green)}
-.container {width:93%;max-width:1150px;margin:auto}
+
 .hero {
-  margin:25px 0;
-  padding:35px 23px;
-  border-radius:18px;
-  background:linear-gradient(120deg,#104b40,#10243e,#07111f);
-  border:1px solid #1c775c;
-  box-shadow:0 0 25px #16e39a20;
+  margin: 20px 14px;
+  padding: 24px 18px;
+  border-radius: 17px;
+  background: linear-gradient(120deg,#123d5e,#102339,#0c1b2c);
+  box-shadow: 0 0 22px #16e39a18;
 }
-.hero-tag {
-  color:var(--green);
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
+
+.hero h1 {
+  font-size: 23px;
+  margin: 0 0 10px;
 }
-.hero h2 {font-size:30px;margin:12px 0}
-.hero p {color:#c3d2df;max-width:650px;font-size:14px}
-.btn {
-  display:inline-block;
-  margin-top:20px;
-  padding:12px 19px;
-  background:var(--green);
-  color:#06151b;
-  border:0;
-  border-radius:9px;
-  font-weight:bold;
-  text-decoration:none;
-  cursor:pointer;
+
+.hero p {
+  color: #b9c9d9;
+  line-height: 1.6;
+  font-size: 14px;
 }
-.btn:hover {background:#8bffce}
-.section {margin:35px 0}
+
 .section-title {
-  font-size:21px;
-  border-left:4px solid var(--green);
-  padding-left:12px;
-  margin-bottom:18px;
+  margin: 25px 15px 14px;
+  font-size: 17px;
+  color: var(--green);
 }
+
 .sports {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-  gap:12px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 11px;
+  padding: 0 14px;
 }
+
 .sport-card {
-  background:linear-gradient(145deg,#142c43,#0c1b2d);
-  border:1px solid #25445b;
-  border-radius:12px;
-  padding:16px 8px;
-  text-align:center;
-  cursor:pointer;
-  transition:.25s;
-  color:white;
+  background: var(--panel);
+  border: 1px solid #203750;
+  padding: 15px 10px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
 }
-.sport-card:hover,.sport-card.active {
-  border-color:var(--green);
-  box-shadow:0 0 16px #16e39a40;
-  transform:translateY(-3px);
+
+.sport-card:active {
+  transform: scale(.97);
 }
-.sport-card span {display:block;font-size:27px;margin-bottom:6px}
-.sport-card strong {font-size:12px}
+
+.sport-card.active {
+  border-color: var(--green);
+  box-shadow: 0 0 14px #16e39a30;
+  background: #12352f;
+}
+
+.sport-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.sport-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .filters {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 5px 14px 14px;
 }
+
 .filter-btn {
-  padding:9px 14px;
-  border-radius:20px;
-  background:#142b40;
-  border:1px solid #31506a;
-  color:white;
-  cursor:pointer;
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid #29445f;
+  border-radius: 30px;
+  background: #102238;
+  color: white;
+  cursor: pointer;
 }
+
 .filter-btn.active {
-  background:var(--green);
-  color:#06151b;
-  border-color:var(--green);
-  font-weight:bold;
+  background: var(--green);
+  color: #061b16;
+  font-weight: bold;
+  border-color: var(--green);
 }
+
+.status {
+  margin: 0 14px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .matches {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:16px;
+  padding: 0 14px;
 }
-.match {
-  background:linear-gradient(145deg,#17354a,#0d1c30);
-  border:1px solid #237d63;
-  border-radius:16px;
-  padding:20px;
-  box-shadow:0 0 16px #16e39a18;
-  transition:.25s;
+
+.match-card {
+  background: linear-gradient(145deg,#14263b,#0e1b2b);
+  border: 1px solid #24415c;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 13px;
+  box-shadow: 0 0 15px #16e39a0b;
 }
-.match:hover {
-  transform:translateY(-4px);
-  box-shadow:0 0 24px #16e39a40;
+
+.match-card:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 17px #16e39a25;
 }
+
 .competition {
-  color:var(--green);
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-  letter-spacing:1px;
+  color: var(--green);
+  font-size: 12px;
+  margin-bottom: 14px;
+  font-weight: bold;
 }
+
 .teams {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:22px 0;
-  text-align:center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
 }
+
 .team {
-  flex:1;
-  font-size:14px;
-  font-weight:bold;
-  overflow-wrap:anywhere;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
-.vs {
-  color:var(--green);
-  font-size:14px;
-  font-weight:900;
+
+.team img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  margin: 0 auto 8px;
 }
-.match-date {
-  text-align:center;
-  background:#16e39a14;
-  border:1px solid #16e39a30;
-  color:#d5ffed;
-  padding:9px;
-  border-radius:8px;
-  font-size:12px;
-}
+
 .score {
-  text-align:center;
-  color:var(--green);
-  font-size:21px;
-  font-weight:bold;
-  margin-bottom:10px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--green);
+  white-space: nowrap;
 }
+
+.match-info {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.match-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #193d35;
+  color: var(--green);
+  margin-top: 8px;
+  font-size: 10px;
+}
+
 .empty {
-  color:var(--muted);
-  text-align:center;
-  padding:25px;
-  background:#102239;
-  border-radius:12px;
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 15px;
+  background: var(--panel);
+  border-radius: 12px;
 }
-.admin-box {
-  background:#102239;
-  border:1px solid #16e39a60;
-  padding:22px;
-  border-radius:15px;
-}
-.admin-box p {color:var(--muted);font-size:14px;margin-top:8px}
+
 footer {
-  margin-top:50px;
-  padding:30px 15px;
-  text-align:center;
-  background:#0c1b2d;
-  color:var(--muted);
-  font-size:13px;
-  border-top:1px solid #203b50;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+  border-top: 1px solid #203750;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
-footer strong {color:var(--green)}
-@media(max-width:500px) {
-  .logo {font-size:20px}
-  .hero h2 {font-size:24px}
-  nav {gap:14px}
+
+footer strong { color: var(--green); }
+
+@media(min-width:650px) {
+  .sports { grid-template-columns: repeat(4,1fr); }
+  .matches { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
+  .match-card { margin: 0; }
+  .hero { padding: 35px; }
 }
 </style>
 </head>
@@ -226,209 +239,331 @@ footer strong {color:var(--green)}
 
 <header>
   <div class="logo">DIBALA SPORT PREDICTIONS</div>
-  <p>ANALYSE • STATISTIQUES • PRONOSTICS</p>
+  <p>Analyses • Statistiques • Rencontres sportives</p>
 </header>
 
-<nav>
-  <a href="#accueil">Accueil</a>
-  <a href="#disciplines">Disciplines</a>
-  <a href="#rencontres">Rencontres</a>
-  <a href="#administration">Administration</a>
-</nav>
-
-<main class="container">
-
-<section class="hero" id="accueil">
-  <div class="hero-tag">BIENVENUE DANS NOTRE UNIVERS SPORTIF</div>
-  <h2>Le sport, analysé autrement.</h2>
+<section class="hero">
+  <h1>Bienvenue sur DIBALA SPORT</h1>
   <p>
-    Retrouvez les rencontres sportives, les statistiques
-    et les analyses pour mieux comprendre chaque compétition.
-    Toute l'actualité sportive sur une seule plateforme.
+    Retrouvez les rencontres sportives, les résultats et
+    les statistiques de plusieurs disciplines.
+    Des données actualisées automatiquement pour le football
+    et le basketball.
   </p>
-  <a href="#rencontres" class="btn">Découvrir les rencontres →</a>
 </section>
 
-<section class="section" id="disciplines">
-  <h2 class="section-title">NOS 20 DISCIPLINES SPORTIVES</h2>
-  <div class="sports" id="sports"></div>
-</section>
+<h2 class="section-title">NOS 20 DISCIPLINES SPORTIVES</h2>
 
-<section class="section" id="rencontres">
-  <h2 class="section-title">RENCONTRES SPORTIVES</h2>
+<div class="sports" id="sports"></div>
 
-  <div class="filters" id="filters">
-    <button class="filter-btn active" data-sport="all">Tous les sports</button>
-    <button class="filter-btn" data-sport="football">Football</button>
-    <button class="filter-btn" data-sport="basketball">Basketball</button>
-    <button class="filter-btn" data-sport="tennis">Tennis</button>
-  </div>
+<h2 class="section-title">RENCONTRES SPORTIVES</h2>
 
-  <div class="matches" id="matches">
-    <p class="empty">Chargement des rencontres...</p>
-  </div>
-</section>
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-sport="all">Tous</button>
+  <button class="filter-btn" data-sport="football">Football</button>
+  <button class="filter-btn" data-sport="basketball">Basketball</button>
+  <button class="filter-btn" data-sport="tennis">Tennis</button>
+</div>
 
-<section class="section" id="administration">
-  <h2 class="section-title">ESPACE ADMINISTRATEUR</h2>
-  <div class="admin-box">
-    <h3>Gestion de DIBALA SPORT PREDICTIONS</h3>
-    <p>
-      L'espace privé permettra à l'administrateur d'ajouter
-      des rencontres, modifier les informations, gérer les scores
-      et publier les résultats.
-    </p>
-    <button class="btn" id="adminButton">
-      + Ajouter une rencontre
-    </button>
-    <p id="adminMessage">
-      Accès administrateur à sécuriser avant l'activation
-      des opérations de gestion.
-    </p>
-  </div>
-</section>
+<div class="status" id="status">
+  Chargement des rencontres...
+</div>
 
-</main>
+<div class="matches" id="matches">
+  <div class="empty">Chargement des rencontres...</div>
+</div>
 
 <footer>
-  <p><strong>DIBALA SPORT PREDICTIONS</strong></p>
-  <p>Football | Basketball | Tennis et 17 autres disciplines</p>
-  <p>© 2026 - Tous droits réservés.</p>
+  <strong>DIBALA SPORT PREDICTIONS</strong><br>
+  Football | Basketball | Tennis | Autres disciplines<br>
+  Données sportives : SportScore et Supabase<br>
+  © 2026 - Tous droits réservés.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <script>
-const disciplines = [
-  ["⚽","Football","football"],
-  ["🏀","Basketball","basketball"],
-  ["🎾","Tennis","tennis"],
-  ["🏐","Volleyball","volleyball"],
-  ["🤾","Handball","handball"],
-  ["🏉","Rugby","rugby"],
-  ["⚾","Baseball","baseball"],
-  ["🏏","Cricket","cricket"],
-  ["🥊","Boxe","boxe"],
-  ["🥋","MMA","mma"],
-  ["🏒","Hockey sur glace","hockey_sur_glace"],
-  ["🏑","Hockey sur gazon","hockey_sur_gazon"],
-  ["🚴","Cyclisme","cyclisme"],
-  ["🏃","Athlétisme","athletisme"],
-  ["⛳","Golf","golf"],
-  ["🏸","Badminton","badminton"],
-  ["🏓","Tennis de table","tennis_de_table"],
-  ["🏊","Natation","natation"],
-  ["🏎️","Formule 1","formule_1"],
-  ["🎮","Esport","esport"]
+const sports = [
+  ["football","⚽","Football"],
+  ["basketball","🏀","Basketball"],
+  ["tennis","🎾","Tennis"],
+  ["volleyball","🏐","Volleyball"],
+  ["handball","🤾","Handball"],
+  ["rugby","🏉","Rugby"],
+  ["baseball","⚾","Baseball"],
+  ["cricket","🏏","Cricket"],
+  ["boxe","🥊","Boxe"],
+  ["mma","🥋","MMA"],
+  ["hockey_sur_glace","🏒","Hockey sur glace"],
+  ["hockey_sur_gazon","🏑","Hockey sur gazon"],
+  ["cyclisme","🚴","Cyclisme"],
+  ["athletisme","🏃","Athlétisme"],
+  ["golf","⛳","Golf"],
+  ["badminton","🏸","Badminton"],
+  ["tennis_de_table","🏓","Tennis de table"],
+  ["natation","🏊","Natation"],
+  ["formule_1","🏎️","Formule 1"],
+  ["esport","🎮","Esport"]
 ];
 
-const sportsZone = document.getElementById("sports");
-const matchesZone = document.getElementById("matches");
+const sportsContainer = document.getElementById("sports");
+const matchesContainer = document.getElementById("matches");
+const statusContainer = document.getElementById("status");
 
-sportsZone.innerHTML = disciplines.map(s => `
-  <button class="sport-card" data-sport="${s[2]}">
-    <span>${s[0]}</span>
-    <strong>${s[1]}</strong>
-  </button>
-`).join("");
+let selectedSport = "all";
+let currentMatches = [];
 
-let toutesLesRencontres = [];
-let sportActif = "all";
+sports.forEach(sport => {
+  const card = document.createElement("div");
+  card.className = "sport-card";
+  card.dataset.sport = sport[0];
 
-function afficherRencontres() {
-  const liste = sportActif === "all"
-    ? toutesLesRencontres
-    : toutesLesRencontres.filter(m =>
-        String(m.sport).toLowerCase() === sportActif
-      );
+  card.innerHTML = `
+    <strong>${sport[1]} ${sport[2]}</strong>
+    <span>Voir les rencontres</span>
+  `;
 
-  if (!liste.length) {
-    matchesZone.innerHTML =
-      '<p class="empty">Aucune rencontre disponible pour cette discipline.</p>';
+  card.addEventListener("click", () => {
+    selectSport(sport[0]);
+  });
+
+  sportsContainer.appendChild(card);
+});
+
+function selectSport(sport) {
+  selectedSport = sport;
+
+  document.querySelectorAll(".sport-card").forEach(card => {
+    card.classList.toggle("active", card.dataset.sport === sport);
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.sport === sport);
+  });
+
+  loadMatches();
+}
+
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-sport]");
+  if (!button) return;
+  selectSport(button.dataset.sport);
+});
+
+function formatDate(value) {
+  if (!value) return "Date non disponible";
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return value;
+
+  return date.toLocaleString("fr-FR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Douala"
+  });
+}
+
+function renderMatch(match) {
+  const homeScore = match.home_score;
+  const awayScore = match.away_score;
+
+  const hasScore =
+    homeScore !== null && homeScore !== undefined &&
+    awayScore !== null && awayScore !== undefined &&
+    homeScore !== "" && awayScore !== "";
+
+  const score = hasScore
+    ? `${homeScore} - ${awayScore}`
+    : "VS";
+
+  const card = document.createElement("article");
+  card.className = "match-card";
+
+  const competition = document.createElement("div");
+  competition.className = "competition";
+  competition.textContent = match.competition || "Rencontre sportive";
+
+  const teams = document.createElement("div");
+  teams.className = "teams";
+
+  function makeTeam(name, logo) {
+    const element = document.createElement("div");
+    element.className = "team";
+
+    if (logo) {
+      const img = document.createElement("img");
+      img.src = logo;
+      img.alt = "";
+      img.onerror = () => img.remove();
+      element.appendChild(img);
+    }
+
+    const label = document.createElement("span");
+    label.textContent = name || "Équipe";
+    element.appendChild(label);
+
+    return element;
+  }
+
+  const scoreElement = document.createElement("div");
+  scoreElement.className = "score";
+  scoreElement.textContent = score;
+
+  teams.append(
+    makeTeam(
+      match.home || match.home_player_or_team,
+      match.home_logo
+    ),
+    scoreElement,
+    makeTeam(
+      match.away || match.away_player_or_team,
+      match.away_logo
+    )
+  );
+
+  const info = document.createElement("div");
+  info.className = "match-info";
+  info.textContent = formatDate(match.time || match.match_date);
+
+  const badge = document.createElement("div");
+  badge.className = "match-status";
+  badge.textContent = match.status_text ||
+    (hasScore ? "Résultat disponible" : "À venir");
+
+  card.append(competition, teams, info, badge);
+
+  return card;
+}
+
+function showMatches(matches) {
+  matchesContainer.replaceChildren();
+
+  if (!matches.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucune rencontre disponible pour cette discipline.";
+    matchesContainer.appendChild(empty);
     return;
   }
 
-  matchesZone.innerHTML = liste.map(match => {
-    const date = match.match_date
-      ? new Date(match.match_date).toLocaleString("fr-FR")
-      : "Date à confirmer";
-
-    const score =
-      match.score_home !== null && match.score_away !== null
-      ? `<div class="score">${match.score_home} - ${match.score_away}</div>`
-      : "";
-
-    return `
-      <article class="match">
-        <div class="competition">
-          ${match.competition || match.sport || "Rencontre sportive"}
-        </div>
-        ${score}
-        <div class="teams">
-          <div class="team">${match.home_player_or_team}</div>
-          <div class="vs">VS</div>
-          <div class="team">${match.away_player_or_team}</div>
-        </div>
-        <div class="match-date">${date}</div>
-      </article>
-    `;
-  }).join("");
+  matches.forEach(match => {
+    matchesContainer.appendChild(renderMatch(match));
+  });
 }
 
-async function chargerRencontres() {
+async function loadSportScore(sport) {
+  const url =
+    `https://sportscore.com/api/widget/matches/?sport=${sport}&limit=20`;
+
+  const response = await fetch(url, { cache: "no-store" });
+
+  if (!response.ok) {
+    throw new Error("Source sportive indisponible.");
+  }
+
+  const result = await response.json();
+
+  if (!Array.isArray(result.matches)) {
+    throw new Error("Format de données inattendu.");
+  }
+
+  return result.matches.map(match => ({
+    ...match,
+    sport
+  }));
+}
+
+async function loadSupabaseMatches(sport) {
+  if (typeof supabaseClient === "undefined") {
+    throw new Error("Connexion Supabase indisponible.");
+  }
+
+  let query = supabaseClient
+    .from("matches")
+    .select("*")
+    .order("match_date", { ascending: true })
+    .limit(100);
+
+  if (sport !== "all") {
+    query = query.eq("sport", sport);
+  }
+
+  const { data, error } = await query;
+
+  if (error) throw error;
+
+  return data || [];
+}
+
+async function loadMatches() {
+  matchesContainer.innerHTML =
+    '<div class="empty">Chargement des rencontres...</div>';
+
+  statusContainer.textContent = "Actualisation des données...";
+
   try {
-    const { data, error } = await supabaseClient
-      .from("matches")
-      .select("*")
-      .order("match_date", { ascending: true })
-      .limit(100);
+    let matches = [];
+    let source = "";
 
-    if (error) throw error;
+    if (
+      selectedSport === "football" ||
+      selectedSport === "basketball"
+    ) {
+      matches = await loadSportScore(selectedSport);
+      source = "SportScore";
+    } else if (selectedSport === "all") {
+      const results = await Promise.allSettled([
+        loadSportScore("football"),
+        loadSportScore("basketball"),
+        loadSupabaseMatches("all")
+      ]);
 
-    toutesLesRencontres = data || [];
-    afficherRencontres();
+      results.forEach(result => {
+        if (result.status === "fulfilled") {
+          matches.push(...result.value);
+        }
+      });
 
+      source = "SportScore et Supabase";
+    } else {
+      matches = await loadSupabaseMatches(selectedSport);
+      source = "Supabase";
+    }
+
+    currentMatches = matches;
+
+    showMatches(matches);
+
+    statusContainer.textContent =
+      `${matches.length} rencontre(s) chargée(s) • Source : ${source} • Actualisation toutes les 60 secondes`;
   } catch (error) {
-    console.error("Erreur Supabase :", error);
-    matchesZone.innerHTML =
-      '<p class="empty">Impossible de charger les rencontres. Vérifiez la connexion.</p>';
+    console.error(error);
+
+    try {
+      const fallback = await loadSupabaseMatches(selectedSport);
+      currentMatches = fallback;
+      showMatches(fallback);
+
+      statusContainer.textContent =
+        "Source automatique indisponible : affichage des données Supabase.";
+    } catch (fallbackError) {
+      console.error(fallbackError);
+      showMatches([]);
+
+      statusContainer.textContent =
+        "Impossible de charger les rencontres. Vérifiez la connexion.";
+    }
   }
 }
 
-function choisirSport(sport) {
-  sportActif = sport;
+loadMatches();
 
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.sport === sport);
-  });
-
-  document.querySelectorAll(".sport-card").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.sport === sport);
-  });
-
-  afficherRencontres();
-}
-
-document.getElementById("filters").addEventListener("click", e => {
-  const btn = e.target.closest("[data-sport]");
-  if (btn) choisirSport(btn.dataset.sport);
-});
-
-sportsZone.addEventListener("click", e => {
-  const btn = e.target.closest("[data-sport]");
-  if (btn) {
-    choisirSport(btn.dataset.sport);
-    document.getElementById("rencontres").scrollIntoView();
-  }
-});
-
-document.getElementById("adminButton").addEventListener("click", () => {
-  document.getElementById("adminMessage").textContent =
-    "L'interface d'ajout sera activée après la mise en place de la connexion administrateur et des règles de sécurité Supabase.";
-});
-
-chargerRencontres();
+setInterval(loadMatches, 60000);
 </script>
 
 </body>
